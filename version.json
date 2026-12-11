@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.11.3",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.11.3/wechat-lead-adsorb-adapted_v2026.12.11.3.zip",
-  "notes": "修复：界面上出现两个滚动条（列表自带滚动条与外层重复）；多号码合并提示；启动检查更新",
+  "version": "2026.12.11.4",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.11.4/wechat-lead-adsorb-adapted_v2026.12.11.4.zip",
+  "notes": "修复：线索列表只露一行半；微信「引用/回复」把上一个客户的号码/微信算进本条",
   "date": "2026-12-11"
 }
