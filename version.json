@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.11.4",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.11.4/wechat-lead-adsorb-adapted_v2026.12.11.4.zip",
-  "notes": "修复：线索列表只露一行半；微信「引用/回复」把上一个客户的号码/微信算进本条",
+  "version": "2026.12.11.5",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.11.5/wechat-lead-adsorb-adapted_v2026.12.11.5.zip",
+  "notes": "修复：微信「引用/回复」里的号码被丢掉（合并用的另一半号码现在会显示）",
   "date": "2026-12-11"
 }
