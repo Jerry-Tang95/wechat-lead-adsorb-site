@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.12.3",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.3/wechat-lead-adsorb-adapted_v2026.12.12.3.zip",
-  "notes": "应答改为原文直出（不过模型、10–30ms）；新增错主题/口径红线/无价格口径三道禁填闸门",
+  "version": "2026.12.12.4",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.4/wechat-lead-adsorb-adapted_v2026.12.12.4.zip",
+  "notes": "修应答面板：要点列表被误判「内部口径」而禁填、按钮下方大片空白、深色主题白字",
   "date": "2026-12-12"
 }
