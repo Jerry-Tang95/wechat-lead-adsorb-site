@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.12.9",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.9/wechat-lead-adsorb-adapted_v2026.12.12.9.zip",
-  "notes": "应答面板：答案一眼看全、去掉内部滚动条，窗口随内容长高",
+  "version": "2026.12.12.10",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.10/wechat-lead-adsorb-adapted_v2026.12.12.10.zip",
+  "notes": "应答面板：长回复时按钮不再被顶出窗口，短答案仍一眼看全",
   "date": "2026-12-12"
 }
