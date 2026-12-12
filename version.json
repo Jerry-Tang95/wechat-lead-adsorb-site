@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.12.2",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.2/wechat-lead-adsorb-adapted_v2026.12.12.2.zip",
-  "notes": "应答模式不再分对内/对外：每条答案都带出处（级别·日期·文件）；RAG 超时默认放宽到 12 秒",
+  "version": "2026.12.12.3",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.3/wechat-lead-adsorb-adapted_v2026.12.12.3.zip",
+  "notes": "应答改为原文直出（不过模型、10–30ms）；新增错主题/口径红线/无价格口径三道禁填闸门",
   "date": "2026-12-12"
 }
