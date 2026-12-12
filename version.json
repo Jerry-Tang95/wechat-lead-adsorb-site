@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.12.5",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.5/wechat-lead-adsorb-adapted_v2026.12.12.5.zip",
-  "notes": "应答面板不再有空白（答案区吃满窗口）；科普卡不再被误判内部口径",
+  "version": "2026.12.12.6",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.6/wechat-lead-adsorb-adapted_v2026.12.12.6.zip",
+  "notes": "应答面板高度跟窗口绑定，底部空白消失；科普卡不再被误判内部口径",
   "date": "2026-12-12"
 }
