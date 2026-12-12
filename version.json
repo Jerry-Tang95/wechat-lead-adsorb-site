@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.11.6",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.11.6/wechat-lead-adsorb-adapted_v2026.12.11.6.zip",
-  "notes": "修复：每次更新重新解压后「记住的映射」丢失（数据改存 %LOCALAPPDATA%，首次自动迁移）",
-  "date": "2026-12-11"
+  "version": "2026.12.12.1",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.12.1/wechat-lead-adsorb-adapted_v2026.12.12.1.zip",
+  "notes": "新增第三档「应答」：读当前会话 → 查知识库 → 出对客话术，只填输入框、绝不自动发送",
+  "date": "2026-12-12"
 }
