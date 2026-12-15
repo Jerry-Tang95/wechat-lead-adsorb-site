@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.15.1",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.15.1/wechat-lead-adsorb-adapted_v2026.12.15.1.zip",
-  "notes": "应答模式实测问题修复：跨会话上下文不串、手动查询不丢、警告可见、超时总预算、日志脱敏",
+  "version": "2026.12.15.2",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.15.2/wechat-lead-adsorb-adapted_v2026.12.15.2.zip",
+  "notes": "修应答面板上一张卡片残影：长答案换短答案后窗口缩不回去",
   "date": "2026-12-15"
 }
