@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.15.2",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.15.2/wechat-lead-adsorb-adapted_v2026.12.15.2.zip",
-  "notes": "修应答面板上一张卡片残影：长答案换短答案后窗口缩不回去",
+  "version": "2026.12.15.3",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.15.3/wechat-lead-adsorb-adapted_v2026.12.15.3.zip",
+  "notes": "应答面板 UI 收口：Markdown 去标记、状态行瘦身、复制话术、反馈可撤销、布局入口收口",
   "date": "2026-12-15"
 }
