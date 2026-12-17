@@ -7,6 +7,15 @@
 - 部署：GitHub Pages（`main` 分支根目录）
 - 产品源码：未公开，内部工具，未开源授权
 
+## 版本发布
+
+后续版本的唯一绿色版附件由本仓库的 Release 托管，文件名为
+`wechat-lead-adsorb-adapted_v<版本>.zip`。官网按钮、`version.json` 的
+`url` 和产品仓库同版本 Release 的下载链接均指向这份附件。
+
+产品仓库的 Release 记录版本与更新说明，附件只在本仓库上传一次。
+完整发布步骤见产品仓库的 `AGENTS.md`。
+
 ## 本地预览
 
 直接用浏览器打开 `index.html`，或启动任意静态文件服务器。
