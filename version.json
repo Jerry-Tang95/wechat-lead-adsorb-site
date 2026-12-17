@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.15.3",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.15.3/wechat-lead-adsorb-adapted_v2026.12.15.3.zip",
-  "notes": "应答面板 UI 收口：Markdown 去标记、状态行瘦身、复制话术、反馈可撤销、布局入口收口",
-  "date": "2026-12-15"
+  "version": "2026.12.17.1",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.17.1/wechat-lead-adsorb-adapted_v2026.12.17.1.zip",
+  "notes": "CRM 查重按本次号码确认结果，超时任务互相隔离；整段粘贴即时识别；应答读屏失败时可以手动查询。",
+  "date": "2026-12-17"
 }
