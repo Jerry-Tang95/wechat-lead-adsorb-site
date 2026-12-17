@@ -1077,7 +1077,7 @@
           </div>
           <div class="arch-code"><span class="c"># UI 线程从不碰 UIA 控件</span>
 <span class="y">collector_thread</span>  ──<span class="w">queue.Queue[dict]</span>──▶  <span class="w">UI thread</span>
-<span class="c"># Playwright 每单新建，跨线程复用必坏 → 稳定优先</span></div>
+<span class="c"># CRM 工作线程串行处理查重和填表，在同一线程复用浏览器连接</span></div>
         </div>
       </div>
     </section>
