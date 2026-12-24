@@ -23,6 +23,7 @@
 ## 素材说明
 
 - `assets/app-main-public.png`：吸附窗实机截图（手机号已脱敏）
+- `assets/app-reply.png`：新版应答模式截图，使用演示问题与答复
 - `assets/app-mapping.png`：记住映射实机截图
 - `assets/product-intro.mp4`：产品介绍片
 - `assets/frame-8.jpg`：视频封面
