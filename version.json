@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.24.1",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.24.1/wechat-lead-adsorb-adapted_v2026.12.24.1.zip",
-  "notes": "应答模式同步网页版完整回答和追问上下文，获批话术可复制或填入微信。",
-  "date": "2026-12-24"
+  "version": "2026.12.27.1",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip",
+  "notes": "重构粘贴、自动读取和应答界面。批量线索逐条保留修改，启动和微信读取更快，查重会核对当前号码和可见表单。",
+  "date": "2026-12-27"
 }

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="微信线索吸附助手 · 适配版：把微信里的线索复制过来，一键识别号码/微信/项目/备注，人工核对后一键查重填进 CRM。只读微信，永不自动保存。">
+<meta name="description" content="在微信旁边批量识别线索、逐条查重填表，或查看知识库答复和获批话术。Windows 绿色版，CRM 由你保存，微信由你发送。">
 <meta property="og:title" content="微信线索吸附助手 · 适配版">
-<meta property="og:description" content="贴在微信旁边的线索助手。只读微信、人工核对、永不自动保存。">
+<meta property="og:description" content="贴在微信旁边的线索助手。逐条核对线索，由你保存表单、发送消息。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/frame-8.jpg">
 <link rel="icon" href="assets/doge-icon.png" type="image/png">
@@ -170,7 +170,7 @@
     filter:blur(28px);
   }
   .stage{
-    position:relative;width:1100px;height:640px;
+    position:relative;width:1060px;flex-shrink:0;height:640px;
     transform-origin:top center;
   }
   .desktop-plinth{
@@ -183,9 +183,19 @@
     border:1px solid rgba(255,255,255,.10);
   }
 
+  .version-note{color:#aeb7bc;font-size:13px;line-height:1.8;max-width:620px;margin:14px auto 0}
+  .version-note a{color:#94efd0;white-space:nowrap}
+  .version-note a:hover,.release-link:hover{text-decoration:underline}
+  .release-link{color:#94efd0}
+  #download .inner p{max-width:620px;margin-inline:auto}
+  @media (max-width:480px){
+    .footer-cols{flex-wrap:wrap}
+    .sd-val,.mf-val{min-width:0;overflow-wrap:anywhere}
+    .hero h1{font-size:clamp(28px,7.4vw,36px)}
+  }
   /* wechat mock */
   .wx-window{
-    left:52px;top:36px;width:642px;height:548px;background:#f4f4f4;color:#17181a;
+    left:44px;top:50px;width:642px;height:548px;background:#f4f4f4;color:#17181a;
     transform:rotate(-.35deg);
   }
   .wx-titlebar{height:42px;background:#ededed;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #dfdfdf}
@@ -226,48 +236,14 @@
   .wx-input .tool-icons{display:flex;gap:11px;color:#8c8f92;font-size:12px}
   .wx-send{height:24px;padding:0 13px;border-radius:4px;background:#07c160;color:#fff;font-size:10px;display:flex;align-items:center}
 
-  /* adsorb panel mock */
+  /* Current desktop capture. The left window is an illustrative chat. */
   .adsorb-window{
-    left:700px;top:84px;width:390px;height:512px;
-    background:linear-gradient(180deg,#17191c 0%,#0d0e10 100%);
-    color:var(--fg);border-color:rgba(89,212,153,.20);
-    box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 0 0 1px rgba(89,212,153,.08),0 40px 100px rgba(0,0,0,.72),0 0 60px rgba(89,212,153,.06);
-    transform:rotate(.55deg);
+    left:704px;top:49px;width:288px;height:auto;background:#f4f8f7;
+    border:1px solid rgba(255,255,255,.35);border-radius:11px;
+    box-shadow:0 0 0 1px rgba(89,212,153,.09),0 28px 82px rgba(0,0,0,.46)
   }
-  .panel-titlebar{height:42px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
-  .panel-title-left{display:flex;align-items:center;gap:8px}
-  .panel-icon{width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
-  .panel-icon img{width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block;transform:scale(1.04)}
-  .panel-title{font-size:11.5px;font-weight:650}
-  .panel-status{display:flex;align-items:center;gap:5px;font-size:9px;color:#9df0c9;background:rgba(89,212,153,.09);border:1px solid rgba(89,212,153,.18);padding:3px 7px;border-radius:999px}
-  .panel-status i{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(89,212,153,.9)}
-  .panel-close{color:#71757a;font-size:12px;margin-left:9px}
-  .panel-body{padding:12px 13px 13px}
-  .session-line{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:#8f9398;margin-bottom:9px;gap:8px}
-  .session-line b{color:#d7d9dc;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .session-line .count{color:#9df0c9;background:rgba(89,212,153,.08);border:1px solid rgba(89,212,153,.14);border-radius:999px;padding:3px 7px;white-space:nowrap;font-size:8.5px}
-  .lead-tabs{display:flex;gap:5px;margin-bottom:10px}
-  .lead-tab{flex:1;background:#0b0c0e;border:1px solid #26292c;border-radius:7px;padding:7px 8px;min-width:0}
-  .lead-tab .ln{font-size:9px;color:#868a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lead-tab .lv{font-size:10.5px;color:#d9dbde;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lead-tab.active{border-color:rgba(89,212,153,.40);background:rgba(89,212,153,.075)}
-  .lead-tab.active .ln{color:#9df0c9}
-  .field-list{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-  .field-row{display:grid;grid-template-columns:44px minmax(0,1fr) 10px;align-items:center;gap:8px}
-  .field-label{font-size:10px;color:#8d9195;text-align:right}
-  .field-val{height:31px;background:#090a0c;border:1px solid #272a2d;border-radius:6px;display:flex;align-items:center;padding:0 9px;font-size:10.5px;color:#e9eaec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .field-row.warn .field-val{border-color:rgba(255,197,49,.55);background:rgba(255,197,49,.06);color:#ffd97a}
-  .field-row.warn .field-label{color:#ffd97a}
-  .field-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(89,212,153,.7)}
-  .field-row.warn .field-dot{background:var(--yellow);box-shadow:0 0 8px rgba(255,197,49,.7)}
-  .panel-divider{height:1px;background:rgba(255,255,255,.06);margin:10px 0}
-  .panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
-  .p-btn{height:30px;border-radius:6px;border:1px solid #292c2f;background:#111315;color:#c8cace;font-size:9.5px;display:flex;align-items:center;justify-content:center;gap:5px}
-  .p-btn svg{width:10px;height:10px}
-  .p-btn.primary{grid-column:span 2;height:34px;background:linear-gradient(180deg,#6ce7af,#42cb90);border-color:#42cb90;color:#04140c;font-size:11px;font-weight:700;box-shadow:0 6px 20px rgba(89,212,153,.18)}
-  .p-btn.primary svg{width:12px;height:12px}
-  .panel-foot{margin-top:8px;display:flex;justify-content:space-between;font-size:8.5px;color:#6c7075}
-  .panel-foot b{color:#9df0c9;font-weight:500}
+  .adsorb-window img{display:block;width:100%;height:auto}
+  .adsorb-window:focus-visible,.shot-window:focus-visible{outline:3px solid #91edca;outline-offset:5px}
 
   /* floating chips */
   .float-chip{
@@ -280,7 +256,7 @@
   }
   .float-chip svg{width:12px;height:12px;color:var(--green)}
   .chip-a{left:20px;top:8px}
-  .chip-b{right:34px;top:30px;color:#ffd97a}
+  .chip-b{right:46px;top:3px;color:#ffd97a}
   .chip-b svg{color:var(--yellow)}
   .chip-c{left:330px;bottom:68px;color:#a9d8ff}
   .chip-c svg{color:var(--blue)}
@@ -434,8 +410,8 @@
   .arch-stat .v{font-family:var(--mono);font-size:19px;color:#e9eaec;letter-spacing:-.02em}
   .arch-stat .v em{font-style:normal;color:var(--green);font-size:12px;margin-left:2px}
   .arch-stat .l{font-size:9.5px;color:#73787c;margin-top:4px}
-  .arch-code{margin-top:12px;border:1px solid #222528;border-radius:12px;background:#08090b;padding:13px 16px;font-family:var(--mono);font-size:9px;line-height:1.9;color:#73787d;position:relative;z-index:2;white-space:pre}
-  .arch-code .c{color:#4e7f66}
+  .arch-code{margin-top:16px;border-top:1px solid #252b2b;padding-top:16px;font-size:12px;line-height:1.85;position:relative;z-index:2;white-space:pre-line;overflow-wrap:anywhere}
+  .arch-code .c{color:#a8b4af}
   .arch-code .y{color:#c9a75a}
   .arch-code .w{color:#c7cacd}
 
@@ -453,12 +429,12 @@
   .dont-item .idx{color:#5f6468;margin-left:auto;font-family:var(--mono);font-size:8.5px}
 
   .save-demo{position:relative;background:linear-gradient(180deg,#111316,#0a0b0d);border:1px solid #292d30;border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
-  .save-demo::before{content:"";position:absolute;right:-50px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(89,212,153,.12),transparent 66%);filter:blur(10px)}
+  .save-demo::before{content:"";position:absolute;right:0;top:0;width:180px;height:140px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(89,212,153,.12),transparent 66%);filter:blur(10px)}
   .sd-title{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#7c8186;padding-bottom:14px;border-bottom:1px solid #24272a;position:relative;z-index:2}
   .sd-title b{color:#d9dbde;font-weight:600;font-size:11px}
   .sd-fields{margin-top:16px;display:flex;flex-direction:column;gap:9px;position:relative;z-index:2}
-  .sd-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;font-size:10px;color:#7e8388}
-  .sd-val{height:32px;background:#090a0c;border:1px solid #25282b;border-radius:6px;display:flex;align-items:center;padding:0 10px;color:#d8dade;font-size:10.5px}
+  .sd-row{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:10px;font-size:10px;color:#7e8388}
+  .sd-val{min-height:32px;line-height:1.6;background:#090a0c;border:1px solid #25282b;border-radius:6px;display:flex;align-items:center;padding:0 10px;color:#d8dade;font-size:10.5px}
   .sd-save{margin-top:22px;height:46px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:8px;color:#9a9ea3;font-size:12px;font-weight:600;position:relative;z-index:2}
   .sd-save svg{width:14px;height:14px;color:#a8adb2}
   .sd-hint{margin-top:12px;text-align:center;font-size:9.5px;color:#62676b;position:relative;z-index:2}
@@ -491,10 +467,7 @@
   @keyframes breathe{0%,100%{opacity:.82}50%{opacity:1}}
   @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(89,212,153,0)}50%{box-shadow:0 0 0 4px rgba(89,212,153,.09)}}
   @keyframes shimmer{0%{background-position:180% 0}100%{background-position:-80% 0}}
-  .adsorb-window{animation:floaty 8s ease-in-out infinite}
   .stage-glow{animation:breathe 9s ease-in-out infinite}
-  .panel-status i{animation:pulseDot 3.4s ease-in-out infinite}
-  .p-btn.primary{background-size:200% 100%;animation:shimmer 7s linear infinite}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}html{scroll-behavior:auto!important}}
 
   .nav-links a{position:relative}
@@ -537,27 +510,21 @@
 
   /* ---------- real interface ---------- */
   .shots{padding:118px 0}
-  .shots-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:16px}
-  .shot-card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--border);border-radius:24px;padding:26px;min-height:570px;overflow:hidden;display:flex;flex-direction:column}
-  .shot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:2}
-  .shot-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#7d8287}
-  .shot-card h3{font-size:21px;font-weight:620;letter-spacing:-.02em;margin-top:7px}
-  .shot-tag{font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:#9df0c9;border:1px solid rgba(89,212,153,.2);background:rgba(89,212,153,.06);border-radius:999px;padding:4px 8px;white-space:nowrap}
-  .shot-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0 14px;perspective:1100px}
-  .shot-stage::before{content:"";position:absolute;width:460px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(89,212,153,.13),transparent 66%);filter:blur(24px);pointer-events:none}
-  .shot-window{position:relative;background:#eef0f2;border-radius:12px;padding:7px;border:1px solid rgba(255,255,255,.65);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.15);transform:rotate(-2.2deg);transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s;z-index:2}
-  .shot-window img{display:block;border-radius:7px;width:300px;height:auto}
-  .mapping-shot{transform:rotate(1.8deg)}
-  .mapping-shot img{width:342px}
-  .shot-card:hover .shot-window{transform:rotate(0deg) translateY(-8px) scale(1.02);box-shadow:0 42px 110px rgba(0,0,0,.68),0 0 54px rgba(89,212,153,.10)}
-  .shot-annot,.mapping-note{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;font-size:9.5px;color:#d9dcdf;background:rgba(9,10,12,.8);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:6px 9px;box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .3s}
-  .shot-card:hover .shot-annot,.shot-card:hover .mapping-note{transform:translateY(-3px);border-color:rgba(89,212,153,.3)}
-  .shot-annot .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(89,212,153,.8)}
-  .shot-annot .dot.yellow{background:var(--yellow);box-shadow:0 0 7px rgba(255,197,49,.8)}
-  .annot-a{left:18px;top:30%}.annot-b{right:16px;bottom:25%}
-  .mapping-note{font-family:var(--mono);font-size:8.5px;color:#a7f3cf}
-  .note-1{left:14px;top:26%}.note-2{right:12px;bottom:24%}
-  .shot-foot{font-size:10.5px;color:#767b80;margin-top:8px;position:relative;z-index:2}
+  .shots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .shot-card{position:relative;background:linear-gradient(160deg,#141819,#0d0e11);border:1px solid var(--border);border-radius:20px;padding:26px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  .shot-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:2}
+  .shot-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#9ca6aa}
+  .shot-card h3{font-size:22px;font-weight:620;letter-spacing:-.02em;margin-top:5px}
+  .shot-tag{font-family:var(--mono);font-size:12px;color:#9df0c9;background:#102b22;border:1px solid #20513f;border-radius:7px;padding:5px 9px;white-space:nowrap}
+  .shot-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:26px 0 18px}
+  .shot-stage::before{content:"";position:absolute;inset:10% 0;background:radial-gradient(ellipse,rgba(89,212,153,.12),transparent 72%);pointer-events:none}
+  .shot-window{position:relative;display:block;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 20px 54px rgba(0,0,0,.45);transition:transform .4s;cursor:zoom-in}
+  .shot-window img{display:block;width:100%;height:auto}
+  .main-shot{width:314px}
+  .mapping-shot{width:410px}
+  .reply-shot{width:355px}
+  .shot-window:hover{transform:translateY(-4px)}
+  .shot-foot{font-size:13px;color:#b8bfc3;margin-top:8px;line-height:1.7;position:relative;z-index:2}
   .shot-foot b{color:#c9ccd0;font-weight:500}
   @media (pointer:coarse),(prefers-reduced-motion:reduce){.cursor-orb{display:none}}
 
@@ -579,15 +546,47 @@
   .reveal[data-d="3"]{transition-delay:.24s}
   .reveal[data-d="4"]{transition-delay:.32s}
 
+  .hero-lead strong{display:block}
+  .hero .microcopy,.caption-line{color:#9ba3a6}
+  section[id]{scroll-margin-top:58px}
+  .arch-node{min-width:0}
+  .arch-node .an-name{font-size:12px;overflow-wrap:anywhere}
+  .arch-node .an-sub,.arch-stat .l{font-size:11px;line-height:1.6;color:#a4adae}
+  @media (max-width:970px) {
+    .arch-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .arch-link{display:none}
+  }
+  @media (max-width:640px) {
+    .trust-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;padding:18px 0;justify-items:center}
+    .trust-inner .trust-sep{display:none}
+    .trust-inner .trust-item{gap:5px}
+    .arch-panel{padding:19px}
+    .arch-top{gap:15px;margin-bottom:18px;flex-wrap:wrap}
+    .arch-title span{display:none}
+    .arch-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .arch-node{padding:12px}
+    .arch-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .arch-stat{padding:12px}
+    .save-demo{padding:20px}
+    .sd-val{padding-block:5px}
+    .hero-lead strong{margin-top:.4em}
+  }
+  @media (max-width:374px) {
+    .trust-inner{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;padding-inline:15px}
+    .arch-top .arch-pill{display:none}
+    .arch-panel{padding:14px}
+    .arch-node,.arch-stat{padding:10px}
+    .footer-cols{gap:22px}
+  }
   /* responsive */
   @media (max-width:1100px){
     .nav-links{display:none}
-    .stage{transform:scale(.86)}
+    .stage{transform:scale(.81)}
     .stage-wrap{height:590px}
     .trust-inner{gap:10px;overflow:hidden}
     .trust-item{font-size:10.5px}
     .trust-sep:nth-child(4n){display:none}
-    .arch-node{flex-basis:124px}
+    .arch-node{flex-basis:122px}
     .safety-grid{gap:42px}
   }
   @media (max-width:860px){
@@ -611,9 +610,13 @@
     .arch-stats{flex-wrap:wrap}
     .arch-stat{flex:1 1 45%}
     .footer-main{flex-direction:column}
-    .shots-grid{grid-template-columns:1fr}
-    .shot-card{min-height:520px}
+    .shots-grid{grid-template-columns:1fr;max-width:590px;margin:auto}
+    .shot-card{padding:20px;min-height:0}
     .film{padding:80px 0 24px}
+  }
+  @media (max-width:700px) and (min-width:561px){
+    .stage{transform:scale(.535)}
+    .stage-wrap{height:365px}
   }
   @media (max-width:560px){
     .container{width:calc(100% - 32px)}
@@ -625,13 +628,18 @@
     .stage{transform:none;width:100%;height:auto;display:flex;flex-direction:column;gap:14px}
     .stage-parallax{position:relative;inset:auto;display:flex;flex-direction:column;gap:14px}
     .window{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:100%!important;height:auto!important;transform:none!important;margin:0 auto}
-    .wx-window{height:430px!important}
-    .adsorb-window{height:auto!important}
+    .wx-window{display:none}
+    .adsorb-window{max-width:328px}
+    .caption-line{color:#9ca6aa}
+    .caption-line .wx-only{display:none}
+    .version-note{font-size:12px}
+    .hero-cta{max-width:360px;margin-inline:auto}
     .desktop-plinth,.float-chip{display:none}
     .caption-line{position:static;transform:none;margin-top:10px;white-space:normal;text-align:center}
     .flow-grid,.bento{grid-template-columns:1fr}
-    .shot-window img{width:260px}
-    .mapping-shot img{width:300px}
+    .shot-card{padding:16px}
+    .shot-card h3{font-size:19px}
+    .shot-kicker{font-size:10px}
     .film-hint{display:none}
     .film-pill{font-size:8px}
     .play-btn{width:64px;height:64px}
@@ -694,7 +702,7 @@
       </nav>
       <div class="nav-actions">
         <a class="ghost" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="btn btn-white btn-sm" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.24.1/wechat-lead-adsorb-adapted_v2026.12.24.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
+        <a class="btn btn-white btn-sm" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
       </div>
     </div>
   </header>
@@ -704,15 +712,15 @@
     <section class="hero">
       <div class="hero-beam"></div><div class="hero-beam b2"></div>
       <div class="container hero-content">
-        <div class="eyebrow reveal"><span class="pulse"></span> Windows 10 / 11 · 绿色免安装 <span class="sep"></span> v2026.12.24.1</div>
-        <h1 class="reveal" data-d="1">微信群里的线索，<br><span class="grad">一次填进 CRM。</span></h1>
-        <p class="hero-lead reveal" data-d="2">把微信里的线索贴过来，立刻识别「号码 / 微信 / 项目 / 备注」。也可开启自动读取，人工核对后一键查重填表。<strong>只读微信，永不自动保存。</strong></p>
+        <div class="eyebrow reveal"><span class="pulse"></span> Windows 10 / 11 · 绿色免安装 <span class="sep"></span> v2026.12.27.1</div>
+        <h1 class="reveal" data-d="1">微信群里的线索，<br><span class="grad">逐条核对，一键查重。</span></h1>
+        <p class="hero-lead reveal" data-d="2">一批消息粘贴一次，逐条核对，保留修改。也可跟随会话读取线索、准备回复。<strong>CRM 由你保存，微信由你发送。</strong></p>
         <div class="hero-cta reveal" data-d="3">
-          <a class="btn btn-white" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.24.1/wechat-lead-adsorb-adapted_v2026.12.24.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
+          <a class="btn btn-white" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
           <a class="btn btn-ghost" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg> 查看 GitHub</a>
         </div>
         <p class="microcopy reveal" data-d="4">解压即用 <span>·</span> 不需要管理员权限 <span>·</span> 不写注册表</p>
-        <p class="hero-lead reveal" data-d="4" style="color:#ffb454;font-size:13px;margin-top:12px">⚠️ 微信 4.2.1 起官方关闭了界面自动化接口：请把标题栏模式选为「粘贴模式」，复制群消息粘贴录单；微信 4.2.0.9 及以前可选「自动读取」，让助手自己盯群。</p>
+        <p class="version-note reveal" data-d="4">微信 4.2.1 及以上建议用「粘贴模式」。应答支持手动输入问题。 <a href="#shots">查看新版界面 <span aria-hidden="true">↓</span></a></p>
       </div>
 
       <div class="stage-wrap reveal" data-d="3">
@@ -733,7 +741,7 @@
               <aside class="wx-sidebar">
                 <div class="wx-search"><svg><use href="#i-search"/></svg><span>搜索</span></div>
                 <div class="wx-contact"><div class="av">王</div><div><div class="nm">王姐 · 客户</div><div class="pre">好的，明天联系你</div></div></div>
-                <div class="wx-contact active"><div class="av">美</div><div><div class="nm">美妆咨询群</div><div class="pre">13900139000 下颌角…</div></div></div>
+                <div class="wx-contact active"><div class="av">美</div><div><div class="nm">美妆咨询群</div><div class="pre">139****9000 下颌角…</div></div></div>
                 <div class="wx-contact"><div class="av">小</div><div><div class="nm">小雅</div><div class="pre">明天下午联系</div></div></div>
                 <div class="wx-contact"><div class="av">阿</div><div><div class="nm">阿哲</div><div class="pre">收到</div></div></div>
               </aside>
@@ -747,7 +755,7 @@
                     <div class="avatar">小</div>
                     <div class="msg-wrap">
                       <div class="msg-meta">小雅 · 13:24</div>
-                      <div class="bubble">今天新咨询：<span class="hl">13900139000</span>，想做<span class="hl">下颌角</span>，微信 <span class="hl">demo_wx_001</span>，备注：<span class="hl-y">三天后加微信</span></div>
+                      <div class="bubble"><span class="hl">138****8000</span>　项目 <span class="hl">隆鼻</span>　备注 <span class="hl-y">下午联系</span></div>
                     </div>
                   </div>
                   <div class="msg me">
@@ -761,7 +769,7 @@
                     <div class="avatar">阿</div>
                     <div class="msg-wrap">
                       <div class="msg-meta">阿哲 · 13:26</div>
-                      <div class="bubble">还有一个 <span class="hl">13800138000</span>，想做<span class="hl">隆鼻</span>，微信没留，备注：明天下午联系</div>
+                      <div class="bubble"><span class="hl">139****9000</span>　微信 <span class="hl">demo_wx_001</span>　项目 <span class="hl">下颌角</span></div>
                     </div>
                   </div>
                 </div>
@@ -773,46 +781,15 @@
             </div>
           </div>
 
-          <!-- Adsorb panel -->
-          <div class="window adsorb-window">
-            <div class="panel-titlebar">
-              <div class="panel-title-left">
-                <span class="panel-icon"><img src="assets/doge-icon.png" alt=""></span>
-                <span class="panel-title">线索吸附</span>
-              </div>
-              <div style="display:flex;align-items:center">
-                <span class="panel-status"><i></i>已连接</span>
-                <span class="panel-close">×</span>
-              </div>
-            </div>
-            <div class="panel-body">
-              <div class="session-line"><span>当前会话：<b>美妆咨询群</b></span><span class="count">识别到 2 条线索</span></div>
-              <div class="lead-tabs">
-                <div class="lead-tab"><div class="ln">1 · 13800138000</div><div class="lv">隆鼻 · 缺微信 ⚠</div></div>
-                <div class="lead-tab active"><div class="ln">2 · 13900139000</div><div class="lv">下颌角 · 已完整</div></div>
-              </div>
-              <div class="field-list">
-                <div class="field-row"><div class="field-label">媒介</div><div class="field-val">示例·美妆咨询群</div><div class="field-dot"></div></div>
-                <div class="field-row"><div class="field-label">号码</div><div class="field-val">13900139000 <span style="color:#7ee3b4;font-size:8px;margin-left:6px">11 位校验通过</span></div><div class="field-dot"></div></div>
-                <div class="field-row"><div class="field-label">微信</div><div class="field-val">demo_wx_001</div><div class="field-dot"></div></div>
-                <div class="field-row"><div class="field-label">项目</div><div class="field-val">下颌角</div><div class="field-dot"></div></div>
-                <div class="field-row"><div class="field-label">备注</div><div class="field-val">三天后加微信</div><div class="field-dot"></div></div>
-              </div>
-              <div class="panel-divider"></div>
-              <div class="panel-actions">
-                <div class="p-btn">刷新</div>
-                <div class="p-btn">记住映射</div>
-                <div class="p-btn primary"><svg><use href="#i-search"/></svg> 一键查重 · 填入 CRM</div>
-                <div class="p-btn" style="grid-column:span 2">导出诊断报告</div>
-              </div>
-              <div class="panel-foot"><span>CRM：<b>未建档</b> · 将进入建档页</span><span>最后一步由人保存</span></div>
-            </div>
-          </div>
+          <!-- Current automatic-reading panel -->
+          <a class="window adsorb-window" href="#shots" aria-label="查看四个实机界面">
+            <img src="assets/app-auto.png" width="720" height="1380" alt="自动读取美妆咨询群的两条演示线索，当前选中第二条">
+          </a>
 
-          <div class="float-chip chip-a"><svg><use href="#i-shield"/></svg> 只读 UIA · 零注入</div>
-          <div class="float-chip chip-b"><svg><use href="#i-zap"/></svg> 300ms 快探</div>
+          <div class="float-chip chip-a"><svg><use href="#i-shield"/></svg> 微信界面读取</div>
+          <div class="float-chip chip-b"><svg><use href="#i-zap"/></svg> 自动读取 · Alt + 2</div>
           </div>
-                    <div class="caption-line">示意界面 · 实际以运行版本为准 <b>·</b> 微信窗口仅作场景示意</div>
+                    <div class="caption-line"><span class="wx-only">微信场景示意 <b>·</b> </span>助手为实机截图 <b>·</b> 示例号码已打码</div>
         </div>
       </div>
     </section>
@@ -820,7 +797,7 @@
     <!-- TRUST STRIP -->
     <div class="trust">
       <div class="container trust-inner">
-        <div class="trust-item"><svg><use href="#i-shield"/></svg><b>只读微信</b></div>
+        <div class="trust-item"><svg><use href="#i-shield"/></svg><b>人工确认发送</b></div>
         <div class="trust-sep"></div>
         <div class="trust-item"><svg><use href="#i-cpu"/></svg> 不注入 · 不 Hook</div>
         <div class="trust-sep"></div>
@@ -828,7 +805,7 @@
         <div class="trust-sep"></div>
         <div class="trust-item"><svg><use href="#i-file"/></svg> 缺字段标黄</div>
         <div class="trust-sep"></div>
-        <div class="trust-item"><svg><use href="#i-refresh"/></svg> 自动查重 · 建档</div>
+        <div class="trust-item"><svg><use href="#i-refresh"/></svg> 查重填表</div>
         <div class="trust-sep"></div>
         <div class="trust-item"><svg><use href="#i-window"/></svg> 绿色免安装</div>
       </div>
@@ -842,7 +819,7 @@
             <div class="section-eyebrow">Product film</div>
             <h2>60 秒，<br><span class="dim">看懂它怎么工作。</span></h2>
           </div>
-          <p class="section-desc">从群聊里的一条消息，到 CRM 里的一份草稿。<b>真实界面、完整流程，一条片子讲完。</b></p>
+          <p class="section-desc">从群消息到 CRM 草稿，了解核对和查重的步骤。视频展示早期界面，<b>新版本请看下方实机截图。</b></p>
         </div>
         <div class="film-frame tilt-card reveal">
           <video id="introVideo" playsinline preload="metadata" poster="assets/frame-8.jpg">
@@ -866,7 +843,7 @@
             <div class="section-eyebrow">The workflow</div>
             <h2>一条线索，<br><span class="dim">五步走完。</span></h2>
           </div>
-          <p class="section-desc">从微信群到 CRM，中间只剩必要的三次人工判断。<b>读和填交给程序，判断和提交留给人。</b></p>
+          <p class="section-desc">一批线索可以分条处理。<b>先选中要录的那条，核对号码后再查重。</b></p>
         </div>
         <div class="flow-wrap">
           <div class="flow-grid">
@@ -874,34 +851,34 @@
               <div class="num">STEP 01 <svg><use href="#i-arrow"/></svg></div>
               <div class="mini"><svg><use href="#i-window"/></svg></div>
               <h3>复制线索</h3>
-              <p>在微信里复制群消息，回到助手粘贴（Ctrl+V）即可自动识别；粘贴 / 自动读取 / 应答 三种模式由标题栏下拉框切换，互不干扰。</p>
+              <p>复制群消息，在原文框按 Ctrl+V。需要跟随会话时，点顶部的「自动读取」。</p>
             </article>
             <article class="flow-card reveal" data-d="1">
               <div class="num">STEP 02 <svg><use href="#i-arrow"/></svg></div>
               <div class="mini"><svg><use href="#i-spark"/></svg></div>
-              <h3>识别四个字段</h3>
-              <p>自动识别号码、微信、项目、备注；媒介可手动填写，也可勾选「锁定媒介」，不填也能查重。</p>
+              <h3>识别线索</h3>
+              <p>提取号码、微信、项目和备注。自动读取还会带出群名，媒介可以手动补充或锁定。</p>
             </article>
             <article class="flow-card reveal" data-d="2">
               <div class="num">STEP 03 <svg><use href="#i-arrow"/></svg></div>
               <div class="mini"><svg><use href="#i-file"/></svg></div>
               <h3>人工核对</h3>
-              <p>缺的字段标黄，由人补齐；程序不猜、不假装完整。</p>
+              <p>用 Ctrl+↑ 和 Ctrl+↓ 逐条核对，补齐标黄项。同一批次中，每条修改都会保留。</p>
             </article>
             <article class="flow-card reveal" data-d="2">
               <div class="num">STEP 04 <svg><use href="#i-arrow"/></svg></div>
               <div class="mini"><svg><use href="#i-search"/></svg></div>
               <h3>一键查重</h3>
-              <p>自动搜索 CRM、查重、进入建档页，把表填好。</p>
+              <p>搜索选中的号码。已有档案会提示，未建档时才进入建档表单。</p>
             </article>
             <article class="flow-card human reveal" data-d="3">
               <div class="num">STEP 05 <svg><use href="#i-check"/></svg></div>
               <div class="mini"><svg><use href="#i-lock"/></svg></div>
               <h3>自己提交</h3>
-              <p>核对无误后，由人按下保存。最后一步永远不在程序手里。</p>
+              <p>核对原始消息、媒介和未匹配的选项，确认无误后自己点保存。</p>
             </article>
           </div>
-          <div class="flow-note reveal" data-d="2"><svg><use href="#i-lock"/></svg><span>程序永远不会点「发送」或「保存」——<b>发错群、填错单不可逆，草稿交给人确认。</b></span></div>
+          <div class="flow-note reveal" data-d="2"><svg><use href="#i-lock"/></svg><span>按 Ctrl+Enter 可执行底部主按钮当前显示的操作。<b>请先看清按钮文案与选中号码。</b></span></div>
         </div>
       </div>
     </section>
@@ -911,47 +888,59 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-eyebrow">Real interface</div>
-            <h2>不是概念稿，<br><span class="dim">是它真实的样子。</span></h2>
+            <div class="section-eyebrow">Desktop preview</div>
+            <h2>三个工作模式，<br><span class="dim">一个吸附窗口。</span></h2>
           </div>
-          <p class="section-desc">这一版用了真实截图。<b>界面是 Qt 原生的，克制、直接，和文档里写的一样。</b></p>
+          <p class="section-desc">点击图片查看原尺寸。截图使用演示数据，号码已打码。<b>切换模式或重新识别会替换当前批次，请先完成核对。</b></p>
         </div>
         <div class="shots-grid">
-          <article class="shot-card reveal">
+          <article class="shot-card reveal" data-d="0">
             <div class="shot-head">
-              <div><span class="shot-kicker">01 / ADSORB WINDOW</span><h3>吸附窗</h3></div>
-              <span class="shot-tag">实机截图</span>
+              <div><span class="shot-kicker">01 / PASTE</span><h3>粘贴模式</h3></div>
+              <span class="shot-tag">Alt + 1</span>
             </div>
             <div class="shot-stage">
-              <div class="shot-window main-shot"><img src="assets/app-main-public.png" alt="线索吸附助手主界面"></div>
-              <div class="shot-annot annot-a"><span class="dot"></span>五字段自动填好</div>
-              <div class="shot-annot annot-b"><span class="dot yellow"></span>缺字段标黄</div>
+              <a class="shot-window main-shot" href="assets/app-main-public.png" target="_blank" rel="noreferrer" aria-label="在新标签页查看粘贴模式原图">
+                <img loading="lazy" src="assets/app-main-public.png" width="720" height="1380" alt="线索吸附助手粘贴模式实机截图">
+              </a>
             </div>
-            <p class="shot-foot">粘贴模式示例 · 号码已打码 · 媒介 / 号码 / 微信 / 项目 / 备注</p>
+            <p class="shot-foot">一次粘贴多条消息，逐条切换并保留修改。也可以直接输入号码查重。</p>
           </article>
           <article class="shot-card reveal" data-d="1">
             <div class="shot-head">
-              <div><span class="shot-kicker">02 / REMEMBER MAPPING</span><h3>记住映射</h3></div>
-              <span class="shot-tag">实机截图</span>
+              <div><span class="shot-kicker">02 / READ</span><h3>自动读取</h3></div>
+              <span class="shot-tag">Alt + 2</span>
             </div>
             <div class="shot-stage">
-              <div class="shot-window mapping-shot"><img src="assets/app-mapping.png" alt="记住映射对话框"></div>
-              <div class="mapping-note note-1">群名 → CRM 媒介</div>
-              <div class="mapping-note note-2">写法 → 标准项目名</div>
+              <a class="shot-window main-shot" href="assets/app-auto.png" target="_blank" rel="noreferrer" aria-label="在新标签页查看自动读取原图">
+                <img loading="lazy" src="assets/app-auto.png" width="720" height="1380" alt="线索吸附助手自动读取实机截图">
+              </a>
             </div>
-            <p class="shot-foot">冷门项目、同音词、错别字，<b>改对一次就记住。</b></p>
+            <p class="shot-foot">查看当前会话与原文。编辑会锁定当前线索，按 F5 可解锁并重新读取。</p>
           </article>
-          <article class="shot-card reveal" data-d="2">
+          <article class="shot-card reveal" data-d="0">
             <div class="shot-head">
-              <div><span class="shot-kicker">03 / REPLY MODE</span><h3>应答</h3></div>
-              <span class="shot-tag">实机截图</span>
+              <div><span class="shot-kicker">03 / REPLY</span><h3>应答</h3></div>
+              <span class="shot-tag">Alt + 3</span>
             </div>
             <div class="shot-stage">
-              <div class="shot-window mapping-shot"><img src="assets/app-reply.png" alt="应答模式：显示网页版完整回答与对客话术"></div>
-              <div class="mapping-note note-1">Ctrl+Alt+Q 读当前会话</div>
-              <div class="mapping-note note-2">获批话术可填入微信</div>
+              <a class="shot-window reply-shot" href="assets/app-reply.png" target="_blank" rel="noreferrer" aria-label="在新标签页查看应答原图">
+                <img loading="lazy" src="assets/app-reply.png" width="828" height="1280" alt="线索吸附助手应答实机截图">
+              </a>
             </div>
-            <p class="shot-foot">读取当前会话后查看<b>网页版的完整回答</b>与出处。获批话术可以复制或填入微信，由使用者确认发送。</p>
+            <p class="shot-foot">查看网页服务的完整回答和出处。只有预览区内的获批话术可以填入微信，发送前请核对。</p>
+          </article>
+          <article class="shot-card reveal" data-d="1">
+            <div class="shot-head">
+              <div><span class="shot-kicker">04 / MAPPING</span><h3>记住映射</h3></div>
+              <span class="shot-tag">按需勾选</span>
+            </div>
+            <div class="shot-stage">
+              <a class="shot-window mapping-shot" href="assets/app-mapping.png" target="_blank" rel="noreferrer" aria-label="在新标签页查看记住映射原图">
+                <img loading="lazy" src="assets/app-mapping.png" width="1006" height="928" alt="线索吸附助手记住映射实机截图">
+              </a>
+            </div>
+            <p class="shot-foot">把群名对应到媒介和建档类型，或单独登记项目别名。保存后在后续识别中生效。</p>
           </article>
         </div>
       </div>
@@ -963,9 +952,9 @@
         <div class="section-head reveal">
           <div>
             <div class="section-eyebrow">Built for accuracy</div>
-            <h2>每一步，<br><span class="dim">都为“不出错”设计。</span></h2>
+            <h2>先看清线索，<br><span class="dim">再决定怎么填。</span></h2>
           </div>
-          <p class="section-desc">不是“能识别就行”，而是<b>识别不准的地方明确标出来</b>，把判断权交还给最清楚业务的人。</p>
+          <p class="section-desc">缺少的字段会标黄，同一条消息中的多个号码会单独提示。<b>原文留在旁边，随时可以核对。</b></p>
         </div>
         <div class="bento">
           <article class="bento-card wide reveal">
@@ -973,11 +962,11 @@
               <div class="bento-copy">
                 <div class="bento-icon"><svg><use href="#i-layers"/></svg></div>
                 <h3>五字段抽取</h3>
-                <p>号码、微信、项目、备注、媒介一次识别。号码做 <b>11 位校验</b>，项目走词表 +「项目：xxx」标签优先。</p>
+                <p>校验 <b>11 位手机号</b>，核对微信号、项目、备注和媒介。CRM 的咨询备注保留消息原文，微信号字段留给人填写。</p>
               </div>
               <div class="mini-form">
                 <div class="mf-row"><div class="mf-label">媒介</div><div class="mf-val">示例·美妆咨询群</div><div class="mf-dot"></div></div>
-                <div class="mf-row"><div class="mf-label">号码</div><div class="mf-val">13900139000 <span class="tag">11 位 ✓</span></div><div class="mf-dot"></div></div>
+                <div class="mf-row"><div class="mf-label">号码</div><div class="mf-val">139****9000 <span class="tag">11 位 ✓</span></div><div class="mf-dot"></div></div>
                 <div class="mf-row"><div class="mf-label">微信</div><div class="mf-val">demo_wx_001</div><div class="mf-dot"></div></div>
                 <div class="mf-row"><div class="mf-label">项目</div><div class="mf-val">下颌角</div><div class="mf-dot"></div></div>
                 <div class="mf-row"><div class="mf-label">备注</div><div class="mf-val">三天后加微信</div><div class="mf-dot"></div></div>
@@ -988,11 +977,11 @@
 
           <article class="bento-card reveal" data-d="1">
             <div class="bento-icon"><svg><use href="#i-spark"/></svg></div>
-            <h3>项目映射，会自己学</h3>
-            <p>冷门项目、同音词、错别字，改对一次并点「记住映射」，以后自动命中。<b>不改代码，不用重新打包。</b></p>
+            <h3>记住项目别名</h3>
+            <p>把消息里的写法对应到标准项目名，勾选并保存。<b>下次识别时自动使用这条映射。</b></p>
             <div class="bento-visual map-visual">
               <div class="map-chip"><span class="from">蘑骨</span><span class="arrow">→</span><span class="to">磨骨</span><span class="learn">已记住</span></div>
-              <div class="map-chip"><span class="from">peek</span><span class="arrow">→</span><span class="to">鼻综合</span><span class="learn">已记住</span></div>
+              <div class="map-chip"><span class="from">双眼皮儿</span><span class="arrow">→</span><span class="to">双眼皮</span><span class="learn">已记住</span></div>
               <div class="map-chip"><span class="from">耳再造</span><span class="arrow">→</span><span class="to">耳再造</span><span class="learn">项目名</span></div>
             </div>
           </article>
@@ -1000,23 +989,23 @@
           <article class="bento-card reveal">
             <div class="bento-icon blue"><svg><use href="#i-list"/></svg></div>
             <h3>多线索识别</h3>
-            <p>一个群一次冒出多条线索时，顶部列出全部，<b>点哪条录哪条</b>，默认选最新。</p>
+            <p>默认选中最新一条。<b>切换条目会保留该批次内的修改</b>，只查重当前选择的号码。</p>
             <div class="bento-visual lead-list">
-              <div class="lead-item"><span class="idx">01</span><span class="who">13800138000</span><span class="what">隆鼻</span><span class="badge">缺微信</span></div>
-              <div class="lead-item active"><span class="idx">02</span><span class="who">13900139000</span><span class="what">下颌角</span><span class="badge" style="color:#9df0c9;background:rgba(89,212,153,.09)">已完整</span></div>
-              <div class="lead-item"><span class="idx">03</span><span class="who">13700137000</span><span class="what">面部填充</span><span class="badge">待核对</span></div>
+              <div class="lead-item"><span class="idx">01</span><span class="who">138****8000</span><span class="what">隆鼻</span><span class="badge">缺微信</span></div>
+              <div class="lead-item active"><span class="idx">02</span><span class="who">139****9000</span><span class="what">下颌角</span><span class="badge" style="color:#9df0c9;background:rgba(89,212,153,.09)">已完整</span></div>
+              <div class="lead-item"><span class="idx">03</span><span class="who">137****7000</span><span class="what">面部填充</span><span class="badge">待核对</span></div>
             </div>
           </article>
 
           <article class="bento-card reveal" data-d="1">
             <div class="bento-icon blue"><svg><use href="#i-search"/></svg></div>
-            <h3>自动查重 + 建档</h3>
-            <p>填表前先按号码搜索 CRM，已建档就提示重复，没建档才走建档流程。</p>
+            <h3>按号码查重</h3>
+            <p>查重时核对当前号码和查询结果，再填写当前可见的建档表单。上次任务退出前不会重复执行。</p>
             <div class="bento-visual">
               <div class="browser-mock">
                 <div class="bm-bar"><div class="bm-dots"><i></i><i></i><i></i></div><div class="bm-url">crm.example.com / search</div></div>
                 <div class="bm-body">
-                  <div class="bm-search"><svg><use href="#i-search"/></svg> 13900139000</div>
+                  <div class="bm-search"><svg><use href="#i-search"/></svg> 139****9000</div>
                   <div class="bm-result"><b>未建档</b> · 可以新建<span>将自动进入建档页并填入表单</span></div>
                 </div>
               </div>
@@ -1026,7 +1015,7 @@
           <article class="bento-card reveal" data-d="2">
             <div class="bento-icon yellow"><svg><use href="#i-clipboard"/></svg></div>
             <h3>环境体检 + 诊断报告</h3>
-            <p>同事那边出问题，一键导出可转发的诊断文件。<b>手机号自动脱敏，不含聊天正文。</b></p>
+            <p>在窗口底部导出环境检查和诊断摘要。<b>手机号会打码，交给维护人员前请再核对。</b></p>
             <div class="bento-visual">
               <div class="log-mock">
                 <div><span class="ok">[OK]</span> <span class="k">Windows 11 23H2</span></div>
@@ -1047,21 +1036,21 @@
         <div class="section-head reveal">
           <div>
             <div class="section-eyebrow">Under the hood</div>
-            <h2>不注入、不 Hook，<br><span class="dim">只读界面上的字。</span></h2>
+            <h2>后台读取变化，<br><span class="dim">窗口继续操作。</span></h2>
           </div>
-          <p class="section-desc">所有能力建立在 Windows UI Automation 的只读文本上。<b>采集在后台线程，主界面只收纯 dict。</b></p>
+          <p class="section-desc">自动读取通过 Windows UI Automation 获取可用的会话内容，<b>粘贴模式不启动微信采集。</b> 查重和填表在单独的工作线程中执行。</p>
         </div>
         <div class="arch-panel reveal">
           <div class="arch-top">
             <div class="arch-title"><svg><use href="#i-cpu"/></svg> 运行时数据流 <span>RUNTIME PIPELINE</span></div>
-            <div class="arch-pill">zero injection · read only</div>
+            <div class="arch-pill">UI Automation · Playwright</div>
           </div>
           <div class="arch-flow">
             <div class="arch-node"><div class="an-icon"><svg><use href="#i-window"/></svg></div><div class="an-name">微信窗口</div><div class="an-sub">会话列表 / 聊天区</div></div>
             <div class="arch-link"><div class="line"></div></div>
             <div class="arch-node green"><div class="an-icon"><svg><use href="#i-shield"/></svg></div><div class="an-name">UI Automation</div><div class="an-sub">只读文本 · 不注入</div></div>
             <div class="arch-link"><div class="line"></div></div>
-            <div class="arch-node"><div class="an-icon"><svg><use href="#i-cpu"/></svg></div><div class="an-name">采集线程</div><div class="an-sub">快探 300ms · 整树 ~100ms</div></div>
+            <div class="arch-node"><div class="an-icon"><svg><use href="#i-cpu"/></svg></div><div class="an-name">采集线程</div><div class="an-sub">检查变化 · 按需读取</div></div>
             <div class="arch-link"><div class="line"></div></div>
             <div class="arch-node green"><div class="an-icon"><svg><use href="#i-layers"/></svg></div><div class="an-name">五字段抽取</div><div class="an-sub">正则 + 词表 + 映射</div></div>
             <div class="arch-link"><div class="line"></div></div>
@@ -1070,14 +1059,14 @@
             <div class="arch-node blue"><div class="an-icon"><svg><use href="#i-lock"/></svg></div><div class="an-name">CRM 草稿</div><div class="an-sub">保存永远由人点</div></div>
           </div>
           <div class="arch-stats">
-            <div class="arch-stat"><div class="v"><span class="num" data-target="300">300</span><em>ms</em></div><div class="l">快探轮询 · 只看会话列表</div></div>
-            <div class="arch-stat"><div class="v">~<span class="num" data-target="100">100</span><em>ms</em></div><div class="l">发现变化后整树采集</div></div>
+            <div class="arch-stat"><div class="v"><span class="num" data-target="300">300</span><em>ms</em></div><div class="l">默认快探间隔</div></div>
+            <div class="arch-stat"><div class="v"><span class="num" data-target="18">18</span><em>ms</em></div><div class="l">完整读取中位数</div></div>
             <div class="arch-stat"><div class="v"><span class="num" data-target="0">0</span><em>次</em></div><div class="l">微信进程注入 / Hook</div></div>
-            <div class="arch-stat"><div class="v"><span class="num" data-target="16">16</span><em>项</em></div><div class="l">启动环境体检</div></div>
+            <div class="arch-stat"><div class="v"><span class="num" data-target="16">16</span><em>项</em></div><div class="l">诊断报告检查项</div></div>
           </div>
-          <div class="arch-code"><span class="c"># UI 线程从不碰 UIA 控件</span>
-<span class="y">collector_thread</span>  ──<span class="w">queue.Queue[dict]</span>──▶  <span class="w">UI thread</span>
-<span class="c"># CRM 工作线程串行处理查重和填表，在同一线程复用浏览器连接</span></div>
+          <div class="arch-code"><span class="c">同一台 Windows 11 电脑，微信 4.1.15.56，30 轮只读对照。</span>
+<span class="w">完整读取一次从 83.53 ms 降至 18.00 ms，不含等待下一轮采集的时间。</span>
+<span class="c">两版成品各交替启动 7 次，窗口可响应的中位数从 1.28 秒降至 0.60 秒。不同环境下结果会有差异。</span></div>
         </div>
       </div>
     </section>
@@ -1089,7 +1078,7 @@
           <div class="reveal">
             <div class="section-eyebrow">Designed boundaries</div>
             <h2>最后一步，<br><span class="g">永远由人点。</span></h2>
-            <p class="safety-copy">这是产品的<b>刻意设计</b>，不是没做完。自动发送、自动提交、自动加好友都不在能力范围内——<b>发错群、填错单不可逆。</b></p>
+            <p class="safety-copy">CRM 表单填好后，核对信息再保存。应答只在你主动操作时填入获批话术，<b>微信消息由你决定何时发送。</b></p>
             <div class="dont-list">
               <div class="dont-item"><span class="x"><svg><use href="#i-close"/></svg></span> 自动点发送 / 自动提交表单 <span class="idx">01</span></div>
               <div class="dont-item"><span class="x"><svg><use href="#i-close"/></svg></span> 读取微信本地数据库 <span class="idx">02</span></div>
@@ -1102,10 +1091,10 @@
             <div class="sd-title"><span>CRM · 新建线索</span><b>草稿状态</b></div>
             <div class="sd-fields">
               <div class="sd-row"><span>媒介</span><div class="sd-val">示例·美妆咨询群</div></div>
-              <div class="sd-row"><span>号码</span><div class="sd-val">13900139000</div></div>
-              <div class="sd-row"><span>微信</span><div class="sd-val">demo_wx_001</div></div>
+              <div class="sd-row"><span>号码</span><div class="sd-val">139****9000</div></div>
+              <div class="sd-row"><span>微信</span><div class="sd-val">请手动核对填写</div></div>
               <div class="sd-row"><span>项目</span><div class="sd-val">下颌角</div></div>
-              <div class="sd-row"><span>备注</span><div class="sd-val">三天后加微信</div></div>
+              <div class="sd-row"><span>备注</span><div class="sd-val">139****9000 微信 demo_wx_001 项目 下颌角</div></div>
             </div>
             <div class="sd-save"><svg><use href="#i-lock"/></svg> 保存（由人确认）</div>
             <div class="sd-hint">程序已把字段填好 · <b>保存按钮永远不会自己按下</b></div>
@@ -1120,13 +1109,13 @@
       <div class="container inner">
         <div class="reveal">
           <div class="section-eyebrow" style="justify-content:center">Ready when you are</div>
-          <h2>把机械动作交给它，<br><span class="g">判断权留给你。</span></h2>
-          <p>Windows 10 / 11 · 解压即用 · 不写注册表 · 不注入微信</p>
+          <h2>准备好后，<br><span class="g">从第一条线索开始。</span></h2>
+          <p>升级前请退出旧版，完整解压后启动。原有映射和偏好默认跟随当前 Windows 账号。</p>
           <div class="hero-cta">
-            <a class="btn btn-white" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.24.1/wechat-lead-adsorb-adapted_v2026.12.24.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
+            <a class="btn btn-white" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip">下载 Windows 版 <svg><use href="#i-download"/></svg></a>
             <a class="btn btn-ghost" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg> 查看 GitHub</a>
           </div>
-          <p class="microcopy">当前版本 v2026.12.24.1 <span>·</span> 压缩包约 100MB · 绿色免安装</p>
+          <p class="microcopy">当前版本 v2026.12.27.1 <span>·</span> ZIP 约 100.5 MiB · <a class="release-link" href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.27.1">更新记录与文件校验</a></p>
         </div>
       </div>
     </section>
@@ -1140,12 +1129,12 @@
             <span class="brand-mark"><img src="assets/doge-icon.png" alt="Doge 图标"></span>
             <span class="brand-name">线索吸附</span>
           </a>
-          <p>贴在微信旁边的线索吸附助手。只读微信、人工核对、永不自动保存。</p>
+          <p>贴在微信旁边的线索吸附助手。逐条核对线索，由你保存表单、发送消息。</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col"><span class="ft">产品</span><a href="#features">功能</a><a href="#flow">完整流程</a><a href="#under-the-hood">工作原理</a><a href="#safety">安全边界</a></div>
           <div class="footer-col"><span class="ft">更多</span><a href="#film">产品介绍</a><a href="#shots">实机界面</a><a href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site" target="_blank" rel="noreferrer">GitHub</a></div>
-          <div class="footer-col"><span class="ft">状态</span><a href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.24.1" target="_blank" rel="noreferrer">v2026.12.24.1</a><a href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases" target="_blank" rel="noreferrer">全部版本</a><a href="#safety">内部工具</a></div>
+          <div class="footer-col"><span class="ft">状态</span><a href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.27.1" target="_blank" rel="noreferrer">v2026.12.27.1</a><a href="https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases" target="_blank" rel="noreferrer">全部版本</a><a href="#safety">内部工具</a></div>
         </div>
       </div>
       <div class="footer-bottom"><span>© 2026 线索吸附助手 · 内部工具，未开源授权</span><span>Windows 10 / 11 <span class="dot">·</span> Python 3.14 <span class="dot">·</span> PySide6 <span class="dot">·</span> Playwright</span></div>
