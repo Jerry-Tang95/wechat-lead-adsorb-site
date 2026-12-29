@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.4",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.4/wechat-lead-adsorb-adapted_v2026.12.29.4.zip",
-  "notes": "修复切回微信时助手被挡住的问题。微信与助手独立响应，识别到截图或微信忙碌时暂停读取，恢复后自动继续。查重结果仍在两窗后面，点击 CRM 即可操作。",
+  "version": "2026.12.29.2",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.2/wechat-lead-adsorb-adapted_v2026.12.29.2.zip",
+  "notes": "已恢复原来的会话读取方式。查重时微信和助手留在前面，点击 CRM 即可查看完整结果。已安装更高版本的用户需手动回退。",
   "date": "2026-12-29"
 }
