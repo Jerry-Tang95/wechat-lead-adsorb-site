@@ -1,10 +1,10 @@
 # 微信线索吸附助手 · Windows 适配版
 
-[下载绿色版 v2026.12.27.1](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.27.1)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
+[下载绿色版 v2026.12.29.1](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.1/wechat-lead-adsorb-adapted_v2026.12.29.1.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.29.1)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
 
 在微信旁边核对线索、查重填表，也可以查看知识库答复和准备话术。**CRM 由你保存，微信由你发送。**
 
-Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 12 月 27 日更新
+Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 12 月 29 日更新
 
 <p align="center">
   <a href="assets/app-main-public.png"><img src="assets/app-main-public.png" width="29%" alt="粘贴模式，逐条核对三条线索"></a>
@@ -16,7 +16,7 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 
 ## 下载与升级
 
-1. 如旧版正在运行，请先退出。下载 [`wechat-lead-adsorb-adapted_v2026.12.27.1.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
+1. 如旧版正在运行，请先退出。下载 [`wechat-lead-adsorb-adapted_v2026.12.29.1.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.1/wechat-lead-adsorb-adapted_v2026.12.29.1.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
 2. 完整解压到可写目录，保留 `_internal` 文件夹。双击 `线索吸附助手.exe`，核对窗口底部的版本号。
 3. 第一次查重前，确认 `config.json` 中的 CRM 地址，在助手使用的浏览器窗口中登录。有自定义配置的用户请保留旧版配置，并核对快捷方式是否指向新版。
 4. 同一 Windows 账号默认沿用 `%LOCALAPPDATA%\WeChatLeadAdsorb\data` 中的映射、偏好和应答配置。详细操作和故障排查手册随 ZIP 提供。
@@ -35,28 +35,32 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 - 助手只查重当前选中的号码，保留消息原文作为咨询备注，不自动填写 CRM 的微信号字段。
 - 应答需要已授权的网页问答服务。请确认账号、目标会话和预览区的对客话术，消息由本人发送。
 
-## v2026.12.27.1 更新
+## v2026.12.29.1 更新
 
-重构顶部模式切换和小屏布局，常用操作固定在底部。改善批量核对、启动和微信读取速度，完善可见表单校验、超时处理和应答草稿保护。
+- 一键查重会切到对应的 CRM 标签页。浏览器最小化时自动恢复，已有档案显示搜索结果，新建和复用表单都可直接核对。
+- 勾选「吸附微信」后，切回微信时助手会跟随显示。切到 CRM 或其他应用后，助手不会一直挡在前面。拖动标题栏可脱离。
+- Edge 和 Chrome 在隔离测试站点共通过 12 个查重场景，并用模拟微信窗口完成 48 轮切换验证。CRM 最终保存和微信消息发送仍由本人操作。
 
-| Windows 11 同机实测中位数 | 上一版 | 本版 |
+### 上一版的性能对照
+
+| Windows 11 同机实测中位数 | v2026.12.24.1 | v2026.12.27.1 |
 |---|---:|---:|
 | EXE 启动到窗口可响应 | 1.28 秒 | 0.60 秒 |
 | 微信完整读取一次 | 83.53 ms | 18.00 ms |
 | EXE 空闲 3 秒后专用内存 | 52.83 MiB | 43.91 MiB |
 
-与 v2026.12.24.1 交替测试，两版成品各 7 次，微信 4.1.15.56 只读对照 30 轮。完整读取耗时不含等待下一次采集的时间，内存不含微信和浏览器。实际表现会随设备、聊天内容和系统负载变化。
+两版成品交替测试，各 7 次，微信 4.1.15.56 只读对照 30 轮。完整读取耗时不含等待下一次采集的时间，内存不含微信和浏览器。实际表现会随设备、聊天内容和系统负载变化。
 
 ## 校验与排障
 
 在下载目录中运行 PowerShell 命令核对附件。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2026.12.27.1.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2026.12.29.1.zip'
 ```
 
-- 文件大小为 105,340,194 字节。
-- SHA-256 为 `64debd54e49d57da6f84a96959b6eb5ba9fbce2d596dd72178c852acd4d54653`。
+- 文件大小为 105,348,880 字节。
+- SHA-256 为 `d6b602c31b42169bfd3d10e4c02bfb59b1597e7d5e5f337a2478212fad4bcd14`。
 - 遇到问题时可以点「导出诊断报告」。发送给维护人员前请检查内容。请勿将客户资料、账号信息或诊断日志上传到公开 Issue。
 
 ## 关于此仓库

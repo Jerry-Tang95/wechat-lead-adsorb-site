@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.27.1",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.27.1/wechat-lead-adsorb-adapted_v2026.12.27.1.zip",
-  "notes": "重构粘贴、自动读取和应答界面。批量线索逐条保留修改，启动和微信读取更快，查重会核对当前号码和可见表单。",
-  "date": "2026-12-27"
+  "version": "2026.12.29.1",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.1/wechat-lead-adsorb-adapted_v2026.12.29.1.zip",
+  "notes": "一键查重自动唤起 CRM 并切到对应标签页。修复切回微信后助手偶尔被遮挡或未恢复的问题。",
+  "date": "2026-12-29"
 }
