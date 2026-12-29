@@ -1,6 +1,6 @@
 # 微信线索吸附助手 · Windows 适配版
 
-[下载绿色版 v2026.12.29.1](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.1/wechat-lead-adsorb-adapted_v2026.12.29.1.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.29.1)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
+[下载绿色版 v2026.12.29.2](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.2/wechat-lead-adsorb-adapted_v2026.12.29.2.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.29.2)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
 
 在微信旁边核对线索、查重填表，也可以查看知识库答复和准备话术。**CRM 由你保存，微信由你发送。**
 
@@ -16,7 +16,7 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 
 ## 下载与升级
 
-1. 如旧版正在运行，请先退出。下载 [`wechat-lead-adsorb-adapted_v2026.12.29.1.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.1/wechat-lead-adsorb-adapted_v2026.12.29.1.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
+1. 如旧版正在运行，请先退出。下载 [`wechat-lead-adsorb-adapted_v2026.12.29.2.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.2/wechat-lead-adsorb-adapted_v2026.12.29.2.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
 2. 完整解压到可写目录，保留 `_internal` 文件夹。双击 `线索吸附助手.exe`，核对窗口底部的版本号。
 3. 第一次查重前，确认 `config.json` 中的 CRM 地址，在助手使用的浏览器窗口中登录。有自定义配置的用户请保留旧版配置，并核对快捷方式是否指向新版。
 4. 同一 Windows 账号默认沿用 `%LOCALAPPDATA%\WeChatLeadAdsorb\data` 中的映射、偏好和应答配置。详细操作和故障排查手册随 ZIP 提供。
@@ -35,13 +35,13 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 - 助手只查重当前选中的号码，保留消息原文作为咨询备注，不自动填写 CRM 的微信号字段。
 - 应答需要已授权的网页问答服务。请确认账号、目标会话和预览区的对客话术，消息由本人发送。
 
-## v2026.12.29.1 更新
+## v2026.12.29.2 更新
 
-- 一键查重会切到对应的 CRM 标签页。浏览器最小化时自动恢复，已有档案显示搜索结果，新建和复用表单都可直接核对。
-- 勾选「吸附微信」后，切回微信时助手会跟随显示。切到 CRM 或其他应用后，助手不会一直挡在前面。拖动标题栏可脱离。
-- Edge 和 Chrome 在隔离测试站点共通过 12 个查重场景，并用模拟微信窗口完成 48 轮切换验证。CRM 最终保存和微信消息发送仍由本人操作。
+- 勾选「吸附微信」后，点「一键查重」或按 `Ctrl+Enter`，微信和助手留在前面。浏览器会恢复并选中正确的 CRM 标签页，显示在这两个窗口后面。
+- 微信保持小窗时，可从露出的区域查看结果。点一下 CRM 就能操作完整页面。切回微信时助手跟着回来。取消吸附后，查重会直接切到 CRM。
+- Edge 和 Chrome 在隔离站点共通过 16 个查重场景，模拟微信切换 48 轮通过。仍需手动保存 CRM 记录和发送微信消息。
 
-### 上一版的性能对照
+### 历史版本性能对照
 
 | Windows 11 同机实测中位数 | v2026.12.24.1 | v2026.12.27.1 |
 |---|---:|---:|
@@ -56,11 +56,11 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 在下载目录中运行 PowerShell 命令核对附件。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2026.12.29.1.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2026.12.29.2.zip'
 ```
 
-- 文件大小为 105,348,880 字节。
-- SHA-256 为 `d6b602c31b42169bfd3d10e4c02bfb59b1597e7d5e5f337a2478212fad4bcd14`。
+- 文件大小为 105,354,663 字节。
+- SHA-256 为 `b6fbbe531553b2322c36e540182212a5ccf8e8dd73b0d0c8724e37ac66d85a55`。
 - 遇到问题时可以点「导出诊断报告」。发送给维护人员前请检查内容。请勿将客户资料、账号信息或诊断日志上传到公开 Issue。
 
 ## 关于此仓库
