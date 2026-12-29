@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.2",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.2/wechat-lead-adsorb-adapted_v2026.12.29.2.zip",
-  "notes": "已恢复原来的会话读取方式。查重时微信和助手留在前面，点击 CRM 即可查看完整结果。已安装更高版本的用户需手动回退。",
+  "version": "2026.12.29.6",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.6/wechat-lead-adsorb-adapted_v2026.12.29.6.zip",
+  "notes": "任务栏和 Alt+Tab 切换列表不再显示助手主面板。仍可直接点击输入，吸附与独立使用均生效。面板被遮挡时可再次双击助手快捷方式唤回。",
   "date": "2026-12-29"
 }
