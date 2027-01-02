@@ -1,12 +1,12 @@
 # 微信线索吸附助手 · Windows 适配版
 
-[下载绿色版 v2026.12.29.6](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.6/wechat-lead-adsorb-adapted_v2026.12.29.6.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2026.12.29.6)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
+[下载绿色版 v2027.01.02.5](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2027.01.02.5/wechat-lead-adsorb-adapted_v2027.01.02.5.zip)　·　[浏览官网](https://jerry-tang95.github.io/wechat-lead-adsorb-site/)　·　[本版更新和校验值](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/tag/v2027.01.02.5)　·　[历史版本](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases)
 
 在微信旁边核对线索、查重填表，也可以查看知识库答复和准备话术。**CRM 由你保存，微信由你发送。**
 
-Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 12 月 29 日更新
+Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2027 年 1 月 2 日更新
 
-> **切换窗口时跳过助手。** 助手主面板不再出现在 Windows 任务栏和 `Alt+Tab` 切换列表中。吸附微信或独立使用时，都可以直接点击面板输入。
+> 自动读取按会话栏和聊天区定位，减少切到「发现」时的卡顿。转发和截图期间暂停读取，回到聊天后自动恢复。
 
 <p align="center">
   <a href="assets/app-main-public.png"><img src="assets/app-main-public.png" width="29%" alt="粘贴模式，逐条核对三条线索"></a>
@@ -18,7 +18,7 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 
 ## 下载与升级
 
-1. 请先处理未保存的编辑并退出旧版。下载 [`wechat-lead-adsorb-adapted_v2026.12.29.6.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.6/wechat-lead-adsorb-adapted_v2026.12.29.6.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
+1. 请先处理未保存的编辑并退出旧版。下载 [`wechat-lead-adsorb-adapted_v2027.01.02.5.zip`](https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2027.01.02.5/wechat-lead-adsorb-adapted_v2027.01.02.5.zip)。GitHub 自动生成的 Source code 压缩包只包含官网文件。
 2. 完整解压到可写目录，保留 `_internal` 文件夹。如果修改过 `config.json`，请在首次启动前将原配置复制到新目录。双击 `线索吸附助手.exe`，核对窗口底部的版本号。
 3. 第一次查重前，确认 `config.json` 中的 CRM 地址，在助手使用的浏览器窗口中登录。使用快捷方式的用户请核对它是否指向新版。
 4. 同一 Windows 账号默认沿用 `%LOCALAPPDATA%\WeChatLeadAdsorb\data` 中的映射、偏好和应答配置。详细操作和故障排查手册随 ZIP 提供。
@@ -37,31 +37,26 @@ Windows 10 / 11　·　绿色免安装　·　ZIP 约 100.5 MiB　·　2026 年 
 - 助手只查重当前选中的号码，保留消息原文作为咨询备注，不自动填写 CRM 的微信号字段。
 - 应答需要已授权的网页问答服务。请确认账号、目标会话和预览区的对客话术，消息由本人发送。
 
-## v2026.12.29.6 更新
+## v2027.01.02.5 更新
 
-- **切换窗口时跳过助手。** 助手主面板不再出现在 Windows 任务栏和 `Alt+Tab` 切换列表中。吸附微信或独立使用时，都可以直接点击面板输入。
-- **找回面板。** 如果其他窗口挡住了助手，吸附时切回微信即可。独立使用时可再双击助手快捷方式，唤起已有窗口。
-
-### 从 v2026.12.29.2 升级还包括以下改动
-
-- **转发和截图**　自动读取模式下，助手检测到微信联系人选择窗口或截图层时会暂停读取并保留当前线索。关闭后自动恢复。
-- **会话读取**　切换聊天或同一会话收到新消息时，优先核对标题和当前行预览，发现变化就更新线索。
-- **窗口吸附**　微信和助手独立处理输入。切回微信后复查两窗位置和遮挡。开启吸附时，查重结果显示在两窗后方，点击 CRM 即可操作。取消吸附后，查重会直接打开 CRM 到前台。
+- **减少切到「发现」时的卡顿。** 助手按会话栏和聊天区定位，限制对未知控件的扫描范围。识别到非聊天页时保留已有线索，回到聊天后自动刷新。
+- **单聊和群聊切换。** 复用已核实的聊天页位置，每轮重新读取标题、预览和消息。微信重建页面时重新定位，避免沿用旧会话。
+- **转发、截图和最小化。** 检测到转发窗口或截图层时暂停读取。弹窗关闭或微信恢复后，助手重新核对会话和吸附位置。
 
 ### 本版验收
 
-在 Windows 11 上检查了系统任务栏、窗口切换和面板输入。吸附跟随 43/43 项、全量回归 37/37 组、隔离 CRM 回读 10/10 项、ZIP 解压验收 44/44 项通过。转发与截图使用模拟窗口测试。
+Windows 11 隔离测试中，883 轮会话读取均通过，51 轮转发、截图、最小化恢复及混合操作均通过。全量回归 40/40 组、模拟 CRM 回读 10/10 项、成品自检 5/5 项、ZIP 解压验收 44/44 项通过。 发现、转发、截图和最小化恢复均使用模拟窗口。
 
 ## 校验与排障
 
 在下载目录中运行 PowerShell 命令核对附件。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2026.12.29.6.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\wechat-lead-adsorb-adapted_v2027.01.02.5.zip'
 ```
 
-- 文件大小为 105,373,253 字节。
-- SHA-256 为 `f38c590cace5cb780d0a3384c3fe5e0b4545c130c18287eaf6709155cc49bcbd`。
+- 文件大小为 105,394,981 字节。
+- SHA-256 为 `462d4d5e6e4c71cb6fae93ee87542df70fbbf5cc472b5747783738f60deba823`。
 - 遇到问题时可以点「导出诊断报告」。发送给维护人员前请检查内容。请勿将客户资料、账号信息或诊断日志上传到公开 Issue。
 
 ## 关于此仓库

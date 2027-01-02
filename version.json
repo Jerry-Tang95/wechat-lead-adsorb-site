@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.6",
-  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2026.12.29.6/wechat-lead-adsorb-adapted_v2026.12.29.6.zip",
-  "notes": "任务栏和 Alt+Tab 切换列表不再显示助手主面板。仍可直接点击输入，吸附与独立使用均生效。面板被遮挡时可再次双击助手快捷方式唤回。",
-  "date": "2026-12-29"
+  "version": "2027.01.02.5",
+  "url": "https://github.com/Jerry-Tang95/wechat-lead-adsorb-site/releases/download/v2027.01.02.5/wechat-lead-adsorb-adapted_v2027.01.02.5.zip",
+  "notes": "自动读取按会话栏和聊天区定位，减少切到「发现」时的卡顿。转发和截图期间暂停读取，回到聊天后自动恢复。",
+  "date": "2027-01-02"
 }
